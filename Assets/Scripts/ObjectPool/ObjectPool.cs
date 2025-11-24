@@ -29,9 +29,9 @@ public class ObjectPool : MonoBehaviour
 
         for (int i = 0; i < initCount; i++) 
         {
-            GameObject obj = Instantiate(prefab, this.gameObject.transform);
-            pool.Enqueue(obj);
+            GameObject obj = Instantiate(prefab, transform);
             obj.SetActive(false);
+            pool.Enqueue(obj);
         }
     }
 
@@ -43,17 +43,19 @@ public class ObjectPool : MonoBehaviour
         }
 
         GameObject obj = pool.Dequeue();
-        obj.transform.parent = parent;
+        obj.transform.SetParent(null, true);
         obj.SetActive(true);
+
+        Debug.Log(obj.name);
         return obj;
     }
 
     public void ReturnPool(GameObject obj) 
     {
         if (obj == null) return;
-
-        obj.transform.parent = this.gameObject.transform;
+        
         obj.SetActive(false);
+        obj.transform.SetParent(transform, false);
         pool.Enqueue(obj);
     }
 }
